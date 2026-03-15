@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Codingseru!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <style>
+        :root {
+            /* Light Theme Variables */
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --section-bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --nav-bg: rgba(255, 255, 255, 0.1);
+            --secondary-text: #2c3e50;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --input-bg: #ffffff;
+            --border-color: #e0e0e0;
+        }
+
+        [data-theme="dark"] {
+            /* Dark Theme Variables */
+            --bg-color: #121212;
+            --text-color: #f1f1f1;
+            --section-bg: #1e1e1e;
+            --card-bg: #2d2d2d;
+            --nav-bg: rgba(0, 0, 0, 0.5);
+            --secondary-text: #e0e0e0;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --input-bg: #333333;
+            --border-color: #444444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9), rgba(118, 75, 162, 0.9));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="1" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="1" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="1" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .typing-effect {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease-out 0.6s both;
+            position: relative;
+            z-index: 1;
+        }
+
+        .typing-effect::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        .nav {
+            background: var(--nav-bg);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav li { margin: 0 10px; }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+        }
+
+        .nav a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+        
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Main Content */
+        .main-content {
+            background: var(--bg-color);
+            margin: -30px auto 0;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 -10px 30px var(--shadow);
+        }
+
+        .section { padding: 80px 0; }
+        .section:nth-child(even) { background: var(--section-bg); }
+
+        .section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--secondary-text);
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            margin: 20px auto;
+            border-radius: 2px;
+        }
+
+        /* Cards Generic Styling */
+        .benefits, .languages, .resources {
+            display: grid;
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .benefits { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .languages { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+        .resources { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+        .card {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 3px solid transparent;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            transform: translateZ(20px);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-text);
+            transform: translateZ(15px);
+        }
+        
+        .card p {
+            transform: translateZ(10px);
+        }
+
+        .language-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 30px 20px;
+            border-radius: 15px;
+            text-align: center;
+            transform-style: preserve-3d;
+        }
+        
+        .language-card h3 { color: white; }
+
+        /* Timeline / Path */
+        .learning-path {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            position: relative;
+            min-width: 200px;
+            flex: 1;
+        }
+
+        .step-number {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 20px;
+        }
+
+        .step h3 { color: var(--secondary-text); margin-bottom: 15px; }
+
+        /* Playground */
+        .playground-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .editor-container, .preview-container {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+        }
+        .editor-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .tab-btn {
+            background: var(--section-bg);
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .tab-btn.active, .tab-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+        .editor-container textarea {
+            width: 100%;
+            height: 300px;
+            padding: 15px;
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 10px;
+            background: #282c34;
+            color: #abb2bf;
+            border: none;
+            resize: vertical;
+            font-size: 1rem;
+            display: none;
+        }
+        .editor-container textarea.active {
+            display: block;
+        }
+        .preview-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: white;
+        }
+
+        /* Roadmap Quiz */
+        .quiz-panel {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .quiz-btn {
+            background: var(--section-bg);
+            color: var(--text-color);
+            border: 2px solid #667eea;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+        .quiz-btn:hover, .quiz-btn.selected {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .roadmap-result {
+            margin-top: 30px;
+            text-align: left;
+            padding: 20px;
+            border-radius: 10px;
+            background: var(--section-bg);
+            display: none;
+        }
+        .roadmap-result ul {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+        .roadmap-result li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+        .roadmap-result li::before {
+            content: '📌';
+            position: absolute;
+            left: 0;
+            top: 2px;
+        }
+
+        /* Daily Quiz Gamification */
+        .gamification-score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .badge {
+            background: gold;
+            color: #b8860b;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            box-shadow: 0 2px 10px rgba(255, 215, 0, 0.5);
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        /* Resource Cards */
+        .resource-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border-left: 5px solid #667eea;
+        }
+        .resource-card a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+            margin-top: 50px;
+        }
+        .cta h2 { color: white; margin-bottom: 30px; }
+        .cta-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4); }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        /* Animations */
+        /* Kita tambahkan class js-aware agar animasi fade-in hanya berlaku kalau js jalan untuk menghindari blank */
+        .fade-in { opacity: 1; transition: all 0.6s ease; }
+        .js-enabled .fade-in { opacity: 0; transform: translateY(30px); }
+        .js-enabled .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .playground-container { flex-direction: column; }
+            .nav ul {
+                gap: 5px;
+            }
+            .nav li { margin: 5px; }
+            .nav a { font-size: 0.85rem; padding: 6px 10px; }
+            .quiz-btn { width: 100%; margin: 5px 0; }
+            .learning-path { flex-direction: column; align-items: center; }
+            .step { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Tambahkan js-enabled class untuk menghidupkan animasi secara aman
+        document.documentElement.classList.add('js-enabled');
+    </script>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Selamat Datang di Dunia Coding! 🚀</h1>
+            <p class="subtitle">Temukan journey menakjubkan menjadi seorang developer handal dan bijak</p>
+            <div class="typing-effect">Dari nol hingga expert dalam dunia programming...</div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul>
+                <li><a href="#mengapa">Mengapa Coding?</a></li>
+                <li><a href="#bahasa">Bahasa Populer</a></li>
+                <li><a href="#playground">Playground</a></li>
+                <li><a href="#tips">Tips & Roadmap</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li>
+                    <button class="theme-toggle" id="theme-icon" aria-label="Toggle Dark Mode">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        
+        <!-- ======================= -->
+        <!-- MENGAPA CODING (Original) -->
+        <!-- ======================= -->
+        <section id="mengapa" class="section">
+            <div class="container">
+                <h2>Mengapa Harus Belajar Coding? 💡</h2>
+                <div class="benefits">
+                    <div class="card fade-in" data-tilt>
+                        <i class="fas fa-rocket"></i>
+                        <h3>Peluang Karir Masa Depan</h3>
+                        <p>Industri teknologi terus berkembang dan membutuhkan programmer skilled. Gaji programmer rata-rata sangat kompetitif!</p>
+                    </div>
+                    <div class="card fade-in" data-tilt>
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Mengasah Problem Solving</h3>
+                        <p>Belajar coding mengajarkan logika sistematis dan cara memecahkan masalah kompleks dengan langkah terstruktur.</p>
+                    </div>
+                    <div class="card fade-in" data-tilt>
+                        <i class="fas fa-globe"></i>
+                        <h3>Berkontribusi di Era Digital</h3>
+                        <p>Bangun aplikasi yang bisa membantu jutaan orang, dari aplikasi mobile hingga website yang mengubah cara hidup.</p>
+                    </div>
+                    <div class="card fade-in" data-tilt>
+                        <i class="fas fa-brain"></i>
+                        <h3>Mengembangkan Kreativitas</h3>
+                        <p>Coding bukan hanya tentang logika, tapi juga seni menciptakan solusi inovatif dan user experience yang amazing.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!-- BAHASA PEMROGRAMAN (Original) -->
+        <!-- ======================= -->
+        <section id="bahasa" class="section">
+            <div class="container">
+                <h2>Bahasa Pemrograman Populer 🐍</h2>
+                <div class="languages">
+                    <div class="language-card fade-in" data-tilt>
+                        <i class="fab fa-js-square"></i>
+                        <h3>JavaScript</h3>
+                        <p>Raja web development. Mudah dipelajari, powerful untuk frontend & backend (Node.js)</p>
+                    </div>
+                    <div class="language-card fade-in" data-tilt>
+                        <i class="fab fa-python"></i>
+                        <h3>Python</h3>
+                        <p>Syntax yang sederhana, cocok untuk pemula. Populer di data science, AI, dan web development</p>
+                    </div>
+                    <div class="language-card fade-in" data-tilt>
+                        <i class="fab fa-html5"></i>
+                        <h3>HTML & CSS</h3>
+                        <p>Fondasi web development. HTML untuk struktur, CSS untuk styling yang menarik</p>
+                    </div>
+                    <div class="language-card fade-in" data-tilt>
+                        <i class="fab fa-java"></i>
+                        <h3>Java</h3>
+                        <p>Robust dan enterprise-ready. Populer untuk Android apps dan sistem enterprise</p>
+                    </div>
+                    <div class="language-card fade-in" data-tilt>
+                        <i class="fab fa-react"></i>
+                        <h3>React/TypeScript</h3>
+                        <p>Modern JavaScript frameworks untuk building scalable web applications</p>
+                    </div>
+                    <div class="language-card fade-in" data-tilt>
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>Swift/Kotlin</h3>
+                        <p>Native mobile development untuk iOS dan Android apps</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!-- LIVE CODE PLAYGROUND (New) -->
+        <!-- ======================= -->
+        <section id="playground" class="section">
+            <div class="container">
+                <h2>Live Code Playground 💻</h2>
+                <p style="text-align: center; margin-bottom: 30px; color: var(--secondary-text);">Mari langsung mencoba! Ketik kodemu di sebelah kiri dan lihat perubahannya di kanan secara instan.</p>
+                <div class="playground-container fade-in">
+                    <div class="editor-container">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <h3 style="margin: 0;"><i class="fas fa-code"></i> Code Editor</h3>
+                            <button onclick="updatePreview()" style="padding: 5px 15px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;"><i class="fas fa-play"></i> Run</button>
+                        </div>
+                        <div class="editor-tabs">
+                            <button class="tab-btn active" onclick="switchTab('html')"><i class="fab fa-html5"></i> HTML</button>
+                            <button class="tab-btn" onclick="switchTab('css')"><i class="fab fa-css3-alt"></i> CSS</button>
+                            <button class="tab-btn" onclick="switchTab('js')"><i class="fab fa-js"></i> JS</button>
+                        </div>
+                        <textarea id="html-editor" class="active" spellcheck="false" placeholder="Tulis HTML di sini...">
+<div class="box">
+  <h1 id="title">Halo Dunia! 👋</h1>
+  <p>Coba edit teks, CSS, atau JavaScript di editor ini...</p>
+  <button class="btn" onclick="changeColor()">Ubah Warna</button>
+</div>
+                        </textarea>
+                        <textarea id="css-editor" spellcheck="false" placeholder="Tulis CSS di sini...">
+.box { 
+  padding: 20px; 
+  text-align: center; 
+  font-family: sans-serif; 
+}
+.btn { 
+  padding: 10px 20px; 
+  background: #667eea; 
+  color: white; 
+  border: none; 
+  border-radius: 5px; 
+  cursor: pointer; 
+  transition: 0.3s;
+}
+.btn:hover {
+  background: #764ba2;
+}
+                        </textarea>
+                        <textarea id="js-editor" spellcheck="false" placeholder="Tulis JavaScript di sini...">
+function changeColor() {
+  const colors = ['#667eea', '#764ba2', '#e74c3c', '#2ecc71', '#f1c40f'];
+  const randomColor = colors[Math.floor(Math.random() * colors.length)];
+  document.getElementById('title').style.color = randomColor;
+}
+                        </textarea>
+                    </div>
+                    <div class="preview-container">
+                        <h3 style="margin-bottom: 10px;"><i class="fas fa-eye"></i> Live Preview</h3>
+                        <iframe id="code-preview" title="Live Preview" sandbox="allow-scripts allow-modals allow-same-origin"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!-- TIPS PEMULA & ROADMAP GENERATOR -->
+        <!-- ======================= -->
+        <section id="tips" class="section">
+            <div class="container">
+                <h2>Tips & Roadmap Pemula 🌟</h2>
+                
+                <!-- Tips Pemula (Original) -->
+                <div class="learning-path">
+                    <div class="step fade-in">
+                        <div class="step-number">1</div>
+                        <h3>Mulai dengan Dasar</h3>
+                        <p>Pelajari logika pemrograman dan fundamental concepts terlebih dahulu.</p>
+                    </div>
+                    <div class="step fade-in">
+                        <div class="step-number">2</div>
+                        <h3>Pilih Bahasa Utama</h3>
+                        <p>JavaScript atau Python adalah pilihan terbaik untuk pemula.</p>
+                    </div>
+                    <div class="step fade-in">
+                        <div class="step-number">3</div>
+                        <h3>Praktek Konsisten</h3>
+                        <p>Coding setiap hari, even if hanya 30 menit. Konsistensi adalah kunci!</p>
+                    </div>
+                    <div class="step fade-in">
+                        <div class="step-number">4</div>
+                        <h3>Bangun Projects</h3>
+                        <p>Terapkan pengetahuan dengan membuat project nyata, sekecil apa pun.</p>
+                    </div>
+                    <div class="step fade-in">
+                        <div class="step-number">5</div>
+                        <h3>Join Community</h3>
+                        <p>Bergabung dengan komunitas developer untuk belajar dan sharing.</p>
+                    </div>
+                </div>
+
+                <!-- Roadmap Generator (New) -->
+                <div class="quiz-panel fade-in" style="margin-top: 60px;">
+                    <h3 style="color: var(--secondary-text); margin-bottom: 10px;">Masih bingung alur belajarnya?</h3>
+                    <p style="margin-bottom: 25px; color: var(--text-color); opacity: 0.8;">Pilih minat utamamu di bawah ini, dan kami akan buatkan roadmap spesial untukmu!</p>
+                    
+                    <div>
+                        <button class="quiz-btn" onclick="generateRoadmap('web', this)">🕸️ Menjadi Web Developer</button>
+                        <button class="quiz-btn" onclick="generateRoadmap('mobile', this)">📱 Menjadi Mobile App Developer</button>
+                        <button class="quiz-btn" onclick="generateRoadmap('game', this)">🎮 Menjadi Game Developer</button>
+                    </div>
+
+                    <div id="roadmap-display" class="roadmap-result">
+                        <h3 id="roadmap-title" style="color: #667eea; margin-bottom: 15px;">Your Roadmap</h3>
+                        <ul id="roadmap-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!-- GAMIFICATION (New) -->
+        <!-- ======================= -->
+        <section id="gamification" class="section">
+            <div class="container">
+                <h2>Daily Quiz & Challenge 🎮</h2>
+                <div class="quiz-panel fade-in">
+                    <p style="color: var(--secondary-text);">Uji pemahamanmu dan raih pangkat setinggi-tingginya!</p>
+                    <div class="gamification-score">
+                        <i class="fas fa-trophy"></i> Total Skor: <span id="user-score">0</span> XP
+                        <span id="user-badge" class="badge" style="display: none;">Beginner</span>
+                    </div>
+                    
+                    <h3 id="question-text" style="margin: 30px 0 20px;">Memuat pertanyaan hari ini...</h3>
+                    
+                    <div id="answers-container" style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                        <!-- Buttons injected via JS -->
+                    </div>
+                    
+                    <p id="quiz-feedback" style="margin-top: 20px; font-weight: bold; font-size: 1.1rem;"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ======================= -->
+        <!-- RESOURCES BELAJAR (Original) -->
+        <!-- ======================= -->
+        <section id="resources" class="section">
+            <div class="container">
+                <h2>Resources Belajar Gratis 📚</h2>
+                <div class="resources">
+                    <div class="resource-card fade-in">
+                        <h3><i class="fas fa-code"></i> freeCodeCamp</h3>
+                        <p>Kursus interaktif gratis untuk web development, data science, dan programming</p>
+                        <a href="https://www.freecodecamp.org" target="_blank">Mulai Belajar →</a>
+                    </div>
+                    <div class="resource-card fade-in">
+                        <h3><i class="fab fa-youtube"></i> YouTube Channels</h3>
+                        <p>Programming with Mosh, Traversy Media, Codecademy - Video tutorial berkualitas</p>
+                        <a href="https://www.youtube.com" target="_blank">Cek Channel →</a>
+                    </div>
+                    <div class="resource-card fade-in">
+                        <h3><i class="fab fa-github"></i> GitHub</h3>
+                        <p>Buka source code project open source, belajar dari developer experienced</p>
+                        <a href="https://github.com" target="_blank">Explore Projects →</a>
+                    </div>
+                    <div class="resource-card fade-in">
+                        <h3><i class="fas fa-book"></i> MDN Web Docs</h3>
+                        <p>Documentation lengkap untuk web technologies dari Mozilla</p>
+                        <a href="https://developer.mozilla.org" target="_blank">Baca Docs →</a>
+                    </div>
+                    <div class="resource-card fade-in">
+                        <h3><i class="fas fa-terminal"></i> Codecademy</h3>
+                        <p>Platform interaktif untuk belajar berbagai bahasa pemrograman</p>
+                        <a href="https://www.codecademy.com" target="_blank">Mulai Codecademy →</a>
+                    </div>
+                    <div class="resource-card fade-in">
+                        <h3><i class="fas fa-graduation-cap"></i> Coursera/edX</h3>
+                        <p>Kursus university-level dari institusi ternama, banyak yang gratis</p>
+                        <a href="https://www.coursera.org" target="_blank">Cek Kursus →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="container">
+                <h2>Siap Memulai Journey Coding? 🚀</h2>
+                <p style="margin-bottom: 30px; font-size: 1.2rem;">Dunia teknologi menunggu. Mulai langkah pertamamu hari ini!</p>
+                <button class="cta-button" onclick="document.querySelector('#tips').scrollIntoView({behavior:'smooth'})">Lihat Langkah Pertama</button>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 ahmd Project and development. Dibuat dengan ❤️ untuk para calon programmer hebat.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interactions & Logic -->
+    <script>
+        // === 1. Dark Mode Toggle ===
+        const themeIcon = document.getElementById('theme-icon');
+        const root = document.documentElement;
+        
+        let isDarkMode = false;
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            root.setAttribute('data-theme', 'dark');
+            themeIcon.innerHTML = '<i class="fas fa-sun"></i>';
+            isDarkMode = true;
+        }
+
+        themeIcon.addEventListener('click', () => {
+            isDarkMode = !isDarkMode;
+            if (isDarkMode) {
+                root.setAttribute('data-theme', 'dark');
+                themeIcon.innerHTML = '<i class="fas fa-sun"></i>';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                root.removeAttribute('data-theme');
+                themeIcon.innerHTML = '<i class="fas fa-moon"></i>';
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // === 2. Live Code Playground ===
+        const htmlEditor = document.getElementById('html-editor');
+        const cssEditor = document.getElementById('css-editor');
+        const jsEditor = document.getElementById('js-editor');
+        const preview = document.getElementById('code-preview');
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.editor-container textarea').forEach(ta => ta.classList.remove('active'));
+            
+            event.currentTarget.classList.add('active');
+            document.getElementById(tabName + '-editor').classList.add('active');
+        }
+
+        function updatePreview() {
+            const html = htmlEditor.value;
+            const css = `<style>${cssEditor.value}</style>`;
+            const js = `<script>${jsEditor.value}<\/script>`;
+            
+            try {
+                const doc = preview.contentDocument || preview.contentWindow.document;
+                doc.open();
+                doc.write(html + css + js);
+                doc.close();
+            } catch (e) { console.error("Preview Iframe Error", e); }
+        }
+
+        htmlEditor.addEventListener('input', updatePreview);
+        cssEditor.addEventListener('input', updatePreview);
+        jsEditor.addEventListener('input', updatePreview);
+        
+        // Initial render
+        updatePreview();
+
+        // === 3. Dynamic Roadmap Generator ===
+        const roadmaps = {
+            web: {
+                title: "Roadmap Web Developer 🕸️",
+                steps: [
+                    "Internet Basics (HTTP, Browsers, DNS)",
+                    "HTML & CSS Basics",
+                    "JavaScript Basics (DOM, ES6+)",
+                    "Version Control (Git & GitHub)",
+                    "Package Managers (npm/yarn)",
+                    "Frontend Framework (React / Vue)",
+                    "Backend Basics (Node.js / Python)",
+                    "Database (SQL / MongoDB)"
+                ]
+            },
+            mobile: {
+                title: "Roadmap Mobile App Developer 📱",
+                steps: [
+                    "Fundamental Programming Logic",
+                    "UI/UX Design Basics",
+                    "Pilih Jalur: Native vs Cross-Platform",
+                    "Pelajari Dart & Flutter ATAU JavaScript & React Native",
+                    "State Management",
+                    "API Integration (REST / GraphQL)",
+                    "Local Storage & SQLite",
+                    "Publishing to Play Store & App Store"
+                ]
+            },
+            game: {
+                title: "Roadmap Game Developer 🎮",
+                steps: [
+                    "Matematika Dasar untuk Game (Vektor, Fisika)",
+                    "Pelajari Bahasa C# atau C++",
+                    "Pilih Game Engine (Unity atau Unreal Engine)",
+                    "Pahami Game Loop dan Lifecycle",
+                    "2D / 3D Asset Integration",
+                    "Game Audio dan UI",
+                    "Optimization & Debugging",
+                    "Publishing di Steam atau Mobile"
+                ]
+            }
+        };
+
+        function generateRoadmap(type, btn) {
+            document.querySelectorAll('.quiz-panel .quiz-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            const data = roadmaps[type];
+            document.getElementById('roadmap-title').innerText = data.title;
+            const list = document.getElementById('roadmap-list');
+            list.innerHTML = "";
+            
+            data.steps.forEach(step => {
+                const li = document.createElement('li');
+                li.innerText = step;
+                list.appendChild(li);
+            });
+
+            document.getElementById('roadmap-display').style.display = 'block';
+            
+            try {
+                confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
+            } catch(e) {}
+        }
+
+        // === 4. Gamification & Daily Quiz ===
+        let currentScore = 0;
+        try {
+            if(localStorage.getItem('codingScore')) currentScore = parseInt(localStorage.getItem('codingScore'));
+        } catch(e) {}
+        
+        document.getElementById('user-score').innerText = currentScore;
+
+        function updateBadgeDisplay(score) {
+            const badge = document.getElementById('user-badge');
+            if(score >= 100) {
+                badge.style.display = 'inline-block';
+                badge.innerText = score >= 300 ? "Pro 🚀" : "Intermediate ⚡";
+            }
+        }
+        updateBadgeDisplay(currentScore);
+
+        const quizQuestions = [
+            {
+                q: "Apa fungsi dari tag <h1> di HTML?",
+                o: ["Membuat paragraf", "Membuat judul/heading paling besar", "Membuat form input", "Memasukkan gambar"],
+                a: 1
+            },
+            {
+                q: "Di JavaScript, keyword apa yang digunakan untuk mendeklarasikan variabel yang nilainya bisa diubah?",
+                o: ["const", "let", "static", "final"],
+                a: 1
+            },
+            {
+                q: "Elemen CSS apa yang bisa digunakan untuk membuat layout responsif yang fleksibel?",
+                o: ["display: block", "float: left", "display: flex", "position: absolute"],
+                a: 2
+            }
+        ];
+
+        const randQ = quizQuestions[Math.floor(Math.random() * quizQuestions.length)];
+        document.getElementById('question-text').innerText = randQ.q;
+        const answersContainer = document.getElementById('answers-container');
+        
+        randQ.o.forEach((opt, index) => {
+            const btn = document.createElement('button');
+            btn.className = 'quiz-btn';
+            btn.style.width = '80%';
+            btn.innerText = opt;
+            btn.onclick = () => checkAnswer(index, randQ.a, btn);
+            answersContainer.appendChild(btn);
+        });
+
+        function checkAnswer(selectedIndex, correctIndex, btn) {
+            document.querySelectorAll('#answers-container .quiz-btn').forEach(b => b.disabled = true);
+            const feedback = document.getElementById('quiz-feedback');
+            
+            if(selectedIndex === correctIndex) {
+                btn.style.background = "#2ecc71";
+                btn.style.color = "white";
+                feedback.innerText = "🎉 Benar sekali! +50 XP";
+                feedback.style.color = "#2ecc71";
+                currentScore += 50;
+                try { localStorage.setItem('codingScore', currentScore); } catch(e) {}
+                document.getElementById('user-score').innerText = currentScore;
+                updateBadgeDisplay(currentScore);
+                try { confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } }); } catch(e){}
+            } else {
+                btn.style.background = "#e74c3c";
+                btn.style.color = "white";
+                feedback.innerText = "😔 Ah kurang tepat. Jawaban yang benar adalah nomor " + (correctIndex+1);
+                feedback.style.color = "#e74c3c";
+            }
+        }
+
+        // === 6. Typings & Animations ===
+        const typingText = "Dari nol hingga expert dalam dunia programming...";
+        let textIndex = 0;
+        const typingElement = document.querySelector('.typing-effect');
+        
+        function typeWriter() {
+            if (textIndex < typingText.length) {
+                typingElement.textContent = typingText.substring(0, textIndex + 1);
+                textIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        window.addEventListener('load', () => setTimeout(typeWriter, 1000));
+
+        // API Intersection Observer aman dijalankan
+        if (typeof IntersectionObserver !== "undefined") {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        } else {
+            // Fallback JS
+            document.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+        }
+
+        // Mencegah error vanilla-tilt pada perangkat mobile tertentu
+        try {
+            VanillaTilt.init(document.querySelectorAll("[data-tilt]"), {
+                max: 15, speed: 400, glare: true, "max-glare": 0.2
+            });
+        } catch(e) { console.log('Tilt effect fallback.'); }
+
+    </script>
+</body>
+</html>
